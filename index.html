@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>쇼핑몰</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .jtbc-gradient {
+            background: linear-gradient(135deg, #ffc1e3 0%, #d4a5d8 25%, #a8c5e5 50%, #7eb8e5 75%, #6db3f2 100%);
+        }
+        .jtbc-gradient-alt {
+            background: linear-gradient(180deg, #ffb3d9 0%, #e8a8d8 20%, #c5b5e5 40%, #a5c8ed 60%, #85caef 80%, #6db3f2 100%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #ffc1e3 0%, #d4a5d8 25%, #a8c5e5 50%, #7eb8e5 75%, #6db3f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-icon {
+            background: linear-gradient(135deg, #ffc1e3 0%, #d4a5d8 25%, #a8c5e5 50%, #7eb8e5 75%, #6db3f2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* 슬라이더 애니메이션 */
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        /* 스크롤바 숨기기 */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* 실제 모바일에서는 fixed */
+        @media (max-width: 1023px) {
+            nav.sticky {
+                position: fixed !important;
+            }
+        }
+    </style>
+</head>
+<body style="background-color: #f0f7fd;">
+    <!-- 데스크톱 레이아웃 -->
+    <div class="hidden lg:flex min-h-screen">
+        <!-- 왼쪽: 배너 영역 -->
+        <div class="w-80 flex flex-col justify-between p-6" style="background-color: #f0f7fd;">
+            <!-- 상단 배너: 설 선물 바로가기 -->
+            <div class="relative overflow-hidden rounded-3xl shadow-2xl">
+                <!-- 배경 이미지 -->
+                <div class="absolute inset-0">
+                    <img src="4.jpg" alt="설 선물" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/20"></div>
+                </div>
+                
+                <div class="relative z-10 p-6 flex flex-col min-h-[280px]">
+                    <div class="inline-flex items-center px-3 py-1 bg-white/30 backdrop-blur-md rounded-full border border-white/50 mb-4 self-start">
+                        <span class="text-xs font-bold text-white">SPECIAL</span>
+                    </div>
+                    
+                    <h2 class="text-2xl font-black text-white mb-2 leading-tight">
+                        설 선물<br>바로가기
+                    </h2>
+                    
+                    <p class="text-sm text-white/95 mb-4 leading-relaxed">
+                        특별한 날,<br>소중한 분께<br>마음을 전하세요
+                    </p>
+                    
+                    <div class="flex-grow"></div>
+                    
+                    <button class="w-full py-3 bg-white text-gray-900 font-bold rounded-xl hover:bg-gray-50 transition-all duration-300 shadow-lg hover:shadow-xl text-sm">
+                        선물 보러가기
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 하단 배너: 앱 다운로드 -->
+            <div class="relative overflow-hidden rounded-3xl shadow-2xl jtbc-gradient">
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-48 h-48 bg-white/20 rounded-full blur-3xl"></div>
+                
+                <div class="relative z-10 p-6 flex flex-col items-center text-center">
+                    <div class="inline-flex items-center px-3 py-1 bg-white/30 backdrop-blur-md rounded-full border border-white/50 mb-4">
+                        <span class="text-xs font-bold text-white">APP</span>
+                    </div>
+                    
+                    <h3 class="text-xl font-black mb-2 text-white">
+                        앱 다운로드
+                    </h3>
+                    
+                    <p class="text-xs text-white/90 mb-4">
+                        QR코드를 스캔하여<br>앱을 다운로드하세요
+                    </p>
+                    
+                    <!-- QR 코드 영역 -->
+                    <div class="w-32 h-32 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-3">
+                        <svg class="w-24 h-24 text-white" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zm-2 14h8v-8H3v8zm2-6h4v4H5v-4zm8-10v8h8V3h-8zm6 6h-4V5h4v4zm-6 4h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm4-4h2v2h-2v-2zm0 4h2v2h-2v-2zm2-2h2v2h-2v-2zm0-4h2v2h-2v-2zm-4 8h2v2h-2v-2zm4 0h2v2h-2v-2z"/>
+                        </svg>
+                    </div>
+                    
+                    <p class="text-xs text-white/90 font-medium">
+                        더 많은 혜택을<br>앱에서 만나보세요
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 오른쪽: 모바일 화면 (비율 유지) -->
+        <div class="flex-1 flex items-center justify-center p-6" style="background: linear-gradient(135deg, #fef3f8 0%, #f8f3fd 50%, #f0f7fd 100%);">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden" style="width: 390px; height: calc(100vh - 48px); max-height: 844px;">
+                <div id="mobile-content" class="w-full h-full overflow-y-auto hide-scrollbar">
+                    <!-- 모바일 컨텐츠가 여기에 들어갑니다 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 모바일 레이아웃 -->
+    <div class="lg:hidden">
+        <div id="mobile-app">
+            <!-- 모바일 컨텐츠 -->
+        </div>
+    </div>
+
+    <!-- 모바일 앱 템플릿 -->
+    <template id="mobile-template">
+        <div class="min-h-screen bg-white flex flex-col relative">
+            <!-- 상단바 -->
+            <header class="jtbc-gradient sticky top-0 z-50 shadow-lg">
+                <div class="flex items-center justify-between pl-6 pr-4 py-4">
+                    <!-- 로고 -->
+                    <div class="flex items-center">
+                        <img src="미과.svg" alt="미과" class="h-6 brightness-0 invert">
+                    </div>
+                    
+                    <!-- 우측 아이콘 -->
+                    <div class="flex items-center gap-4">
+                        <!-- 알림 -->
+                        <button class="relative">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                        
+                        <!-- 장바구니 -->
+                        <button class="relative">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            </svg>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full text-white text-xs flex items-center justify-center font-bold">3</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 구분선 -->
+                <div class="border-t border-white/20"></div>
+                
+                <!-- 메뉴 -->
+                <nav class="px-4 pb-2">
+                    <div class="grid grid-cols-5 gap-1">
+                        <button class="menu-btn py-2 text-sm font-bold text-white border-b-2 border-white whitespace-nowrap text-center" data-section="recommend">추천</button>
+                        <button class="menu-btn py-2 text-sm font-medium text-white/80 hover:text-white whitespace-nowrap text-center" data-section="best">베스트</button>
+                        <button class="menu-btn py-2 text-sm font-medium text-white/80 hover:text-white whitespace-nowrap text-center" data-section="gift">선물</button>
+                        <button class="menu-btn py-2 text-sm font-medium text-white/80 hover:text-white whitespace-nowrap text-center" data-section="live">라이브</button>
+                        <button class="menu-btn py-2 text-sm font-medium text-white/80 hover:text-white whitespace-nowrap text-center" data-section="membership">멤버십</button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- 메인 컨텐츠 -->
+            <main class="flex-1">
+                <!-- 메인 슬라이더 -->
+                <div class="relative w-full h-[400px] overflow-hidden bg-gray-100">
+                    <div class="slider absolute inset-0" id="main-slider">
+                        <!-- 슬라이드 1 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="1.jpg" alt="슬라이드 1" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30"></div>
+                            <div class="relative z-10 flex flex-col justify-center items-start h-full px-6">
+                                <div class="inline-flex items-center px-3 py-1 bg-white/25 backdrop-blur-md rounded-full border border-white/40 mb-4">
+                                    <span class="text-xs font-bold text-white">미과</span>
+                                </div>
+                                <h2 class="text-3xl font-black text-white mb-2 leading-tight drop-shadow-lg">
+                                    보는 순간에도<br>즐거움을 주는 과일
+                                </h2>
+                                <p class="text-sm text-white/90 mb-4 drop-shadow-lg">
+                                    아름다운 과일, 프리미엄의 새로운 기준
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 슬라이드 2 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="2.jpg" alt="슬라이드 2" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30"></div>
+                            <div class="relative z-10 flex flex-col justify-center items-start h-full px-6">
+                                <div class="inline-flex items-center px-3 py-1 bg-white/25 backdrop-blur-md rounded-full border border-white/40 mb-4">
+                                    <span class="text-xs font-bold text-white">SPECIAL</span>
+                                </div>
+                                <h2 class="text-3xl font-black text-white mb-2 leading-tight drop-shadow-lg">
+                                    건강한 하루의<br>시작
+                                </h2>
+                                <p class="text-sm text-white/90 mb-4 drop-shadow-lg">
+                                    당도 선별, 최상급 과일만을 엄선
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 슬라이드 3 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="3.jpg" alt="슬라이드 3" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30"></div>
+                            <div class="relative z-10 flex flex-col justify-center items-start h-full px-6">
+                                <div class="inline-flex items-center px-3 py-1 bg-white/25 backdrop-blur-md rounded-full border border-white/40 mb-4">
+                                    <span class="text-xs font-bold text-white">BEST</span>
+                                </div>
+                                <h2 class="text-3xl font-black text-white mb-2 leading-tight drop-shadow-lg">
+                                    고객들이<br>가장 사랑하는
+                                </h2>
+                                <p class="text-sm text-white/90 mb-4 drop-shadow-lg">
+                                    리뷰 평점 4.9점 베스트 과일
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 슬라이드 4 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="4.jpg" alt="슬라이드 4" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30"></div>
+                            <div class="relative z-10 flex flex-col justify-center items-start h-full px-6">
+                                <div class="inline-flex items-center px-3 py-1 bg-white/25 backdrop-blur-md rounded-full border border-white/40 mb-4">
+                                    <span class="text-xs font-bold text-white">GIFT</span>
+                                </div>
+                                <h2 class="text-3xl font-black text-white mb-2 leading-tight drop-shadow-lg">
+                                    특별한 날엔<br>프리미엄 과일세트
+                                </h2>
+                                <p class="text-sm text-white/90 mb-4 drop-shadow-lg">
+                                    정성스런 포장으로 마음을 전하세요
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- 슬라이드 5 -->
+                        <div class="min-w-full h-full relative">
+                            <img src="5.jpg" alt="슬라이드 5" class="absolute inset-0 w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/30"></div>
+                            <div class="relative z-10 flex flex-col justify-center items-start h-full px-6">
+                                <div class="inline-flex items-center px-3 py-1 bg-white/25 backdrop-blur-md rounded-full border border-white/40 mb-4">
+                                    <span class="text-xs font-bold text-white">PREMIUM</span>
+                                </div>
+                                <h2 class="text-3xl font-black text-white mb-2 leading-tight drop-shadow-lg">
+                                    VIP 멤버십<br>특별 혜택
+                                </h2>
+                                <p class="text-sm text-white/90 mb-4 drop-shadow-lg">
+                                    매주 신선한 과일을 정기배송
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 슬라이더 인디케이터 -->
+                    <div class="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
+                        <button class="slider-dot w-2 h-2 rounded-full bg-white opacity-50" data-index="0"></button>
+                        <button class="slider-dot w-2 h-2 rounded-full bg-white opacity-50" data-index="1"></button>
+                        <button class="slider-dot w-2 h-2 rounded-full bg-white opacity-50" data-index="2"></button>
+                        <button class="slider-dot w-2 h-2 rounded-full bg-white opacity-50" data-index="3"></button>
+                        <button class="slider-dot w-2 h-2 rounded-full bg-white opacity-50" data-index="4"></button>
+                    </div>
+                </div>
+
+                <!-- 추천 섹션 -->
+                <div id="section-recommend" class="content-section px-4 py-6 pb-24">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">오늘의 추천 과일</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <!-- 상품 카드 1 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="한라봉.webp" alt="한라봉" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">제주 한라봉</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 1kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩34,900</span>
+                                    <span class="text-xs text-gray-400 line-through">₩45,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 상품 카드 2 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="청송사과.webp" alt="사과" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">청송 사과</h4>
+                                <p class="text-xs text-gray-500 mb-2">특선 5kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩42,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩55,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 상품 카드 3 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="샤인머스캣.webp" alt="샤인머스캣" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">샤인머스캣</h4>
+                                <p class="text-xs text-gray-500 mb-2">명품 2kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩68,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩89,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 상품 카드 4 -->
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="나주배.webp" alt="배" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">나주 배</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 5kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩52,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩68,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 베스트 섹션 -->
+                <div id="section-best" class="content-section px-4 py-6 pb-24 hidden">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">베스트 과일</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="딸기.webp" alt="딸기" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">BEST 1</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">딸기</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 1kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩28,900</span>
+                                    <span class="text-xs text-gray-400">⭐ 4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="골드키위.jpg" alt="키위" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-orange-500 text-white text-xs font-bold px-2 py-1 rounded-full">BEST 2</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">제주 골드키위</h4>
+                                <p class="text-xs text-gray-500 mb-2">고당도 15입</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩38,000</span>
+                                    <span class="text-xs text-gray-400">⭐ 4.8</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="청포도.webp" alt="청포도" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">BEST 3</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">청포도</h4>
+                                <p class="text-xs text-gray-500 mb-2">샤인 2kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩58,000</span>
+                                    <span class="text-xs text-gray-400">⭐ 4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="천혜향.jpg" alt="천혜향" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">BEST 4</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">천혜향</h4>
+                                <p class="text-xs text-gray-500 mb-2">제주 2kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩36,000</span>
+                                    <span class="text-xs text-gray-400">⭐ 4.7</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 선물 섹션 -->
+                <div id="section-gift" class="content-section px-4 py-6 pb-24 hidden">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">프리미엄 선물세트</h3>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s5.jpg" alt="과일세트" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">프리미엄 혼합 세트</h4>
+                                <p class="text-xs text-gray-500 mb-2">5종 럭셔리 박스</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩89,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩120,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s1.jpg" alt="사과배세트" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">명품 사과배 세트</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 기프트</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩129,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩150,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s2.jpg" alt="머스캣세트" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">샤인머스캣 선물세트</h4>
+                                <p class="text-xs text-gray-500 mb-2">최고급 3kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩199,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩250,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s3.jpg" alt="감귤세트" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">제주 감귤 세트</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 5kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩65,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩85,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 라이브 섹션 -->
+                <div id="section-live" class="content-section px-4 py-6 pb-24 hidden">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">🔴 지금 라이브 중!</h3>
+                    
+                    <!-- 라이브 배너 -->
+                    <div class="mb-6 bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-5 border-2 border-red-200">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full animate-pulse">LIVE</span>
+                            <span class="text-sm font-bold text-gray-900">딸기 특가 라이브</span>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">지금 접속하면 15% 추가 할인!</p>
+                        <button class="w-full py-2 jtbc-gradient text-white font-bold rounded-xl">라이브 입장하기</button>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="딸기.webp" alt="딸기" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">라이브 특가</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">논산 딸기</h4>
+                                <p class="text-xs text-gray-500 mb-2">특선 2kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩24,900</span>
+                                    <span class="text-xs text-gray-400 line-through">₩35,000</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="한라봉.webp" alt="한라봉" class="w-full h-full object-cover">
+                                <div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">라이브 특가</div>
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">제주 한라봉</h4>
+                                <p class="text-xs text-gray-500 mb-2">프리미엄 3kg</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩42,000</span>
+                                    <span class="text-xs text-gray-400 line-through">₩58,000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 멤버십 섹션 -->
+                <div id="section-membership" class="content-section px-4 py-6 pb-24 hidden">
+                    <h3 class="text-xl font-black text-gray-900 mb-4">VIP 멤버십</h3>
+                    
+                    <!-- 멤버십 카드 -->
+                    <div class="mb-6 jtbc-gradient rounded-2xl p-6 text-white">
+                        <h4 class="text-xl font-black mb-2">프리미엄 멤버십</h4>
+                        <p class="text-sm mb-4 opacity-90">매주 신선한 과일을 정기배송으로</p>
+                        <ul class="text-xs space-y-2 mb-4 opacity-90">
+                            <li>✓ 모든 상품 15% 상시 할인</li>
+                            <li>✓ 무료 배송 (주문금액 무관)</li>
+                            <li>✓ 매주 제철과일 정기배송</li>
+                            <li>✓ 신상품 우선 구매</li>
+                        </ul>
+                        <button class="w-full py-3 bg-white text-gray-900 font-bold rounded-xl">월 9,900원 시작하기</button>
+                    </div>
+                    
+                    <h4 class="text-lg font-bold text-gray-900 mb-4">정기배송 상품</h4>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s4.jpg" alt="과일박스" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">프리미엄 과일박스</h4>
+                                <p class="text-xs text-gray-500 mb-2">주 1회 배송</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩39,900</span>
+                                    <span class="text-xs text-gray-400">/주</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                            <div class="aspect-square bg-gray-100 relative overflow-hidden">
+                                <img src="s7.jpg" alt="럭셔리박스" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-3">
+                                <h4 class="font-bold text-sm text-gray-900 mb-1 line-clamp-2">VIP 럭셔리 박스</h4>
+                                <p class="text-xs text-gray-500 mb-2">주 1회 배송</p>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm font-black text-gray-900">₩79,900</span>
+                                    <span class="text-xs text-gray-400">/주</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- 하단바 -->
+            <nav class="sticky bottom-0 left-0 right-0 bg-white border-t border-gray-200 z-50 mt-auto">
+                <div class="grid grid-cols-5 h-16">
+                    <!-- 카테고리 -->
+                    <button class="flex flex-col items-center justify-center gap-0.5">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <span class="text-[11px] text-gray-400">카테고리</span>
+                    </button>
+                    
+                    <!-- 검색 -->
+                    <button class="flex flex-col items-center justify-center gap-0.5">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <span class="text-[11px] text-gray-400">검색</span>
+                    </button>
+                    
+                    <!-- 홈 -->
+                    <button class="flex flex-col items-center justify-center gap-0.5">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="navHomeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ffc1e3;stop-opacity:1" />
+                                    <stop offset="25%" style="stop-color:#d4a5d8;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#a8c5e5;stop-opacity:1" />
+                                    <stop offset="75%" style="stop-color:#7eb8e5;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#6db3f2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <path fill="url(#navHomeGradient)" d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                        <span class="text-[11px] font-bold gradient-text">홈</span>
+                    </button>
+                    
+                    <!-- 특가 -->
+                    <button class="flex flex-col items-center justify-center gap-0.5">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="text-[11px] text-gray-400">특가</span>
+                    </button>
+                    
+                    <!-- 마이 -->
+                    <button class="flex flex-col items-center justify-center gap-0.5">
+                        <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                        <span class="text-[11px] text-gray-400">마이</span>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </template>
+
+    <script>
+        // 모바일 템플릿 복제 및 삽입
+        const template = document.getElementById('mobile-template');
+        const mobileContent = document.getElementById('mobile-content');
+        const mobileApp = document.getElementById('mobile-app');
+        
+        if (mobileContent) {
+            mobileContent.appendChild(template.content.cloneNode(true));
+        }
+        if (mobileApp) {
+            mobileApp.appendChild(template.content.cloneNode(true));
+        }
+
+        // 슬라이더 기능
+        let currentSlide = 0;
+        const totalSlides = 5;
+        let autoplayInterval;
+
+        function updateSlider() {
+            const sliders = document.querySelectorAll('.slider');
+            const dots = document.querySelectorAll('.slider-dot');
+            
+            sliders.forEach(slider => {
+                slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+            });
+            
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('opacity-50');
+                    dot.classList.add('opacity-100');
+                } else {
+                    dot.classList.remove('opacity-100');
+                    dot.classList.add('opacity-50');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+            resetAutoplay();
+        }
+
+        function startAutoplay() {
+            autoplayInterval = setInterval(nextSlide, 3000);
+        }
+
+        function resetAutoplay() {
+            clearInterval(autoplayInterval);
+            startAutoplay();
+        }
+
+        // 자동 재생 시작
+        updateSlider();
+        startAutoplay();
+
+        // 메뉴 전환 기능
+        function switchSection(sectionName) {
+            console.log('Switching to section:', sectionName);
+            
+            // 모든 섹션 숨기기
+            const sections = document.querySelectorAll('.content-section');
+            console.log('Found sections:', sections.length);
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // 선택된 섹션 보이기
+            const targetSections = document.querySelectorAll(`#section-${sectionName}`);
+            console.log(`Found ${targetSections.length} target sections for ${sectionName}`);
+            targetSections.forEach(targetSection => {
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+            });
+            
+            // 메뉴 버튼 스타일 업데이트
+            const menuButtons = document.querySelectorAll('.menu-btn');
+            menuButtons.forEach(btn => {
+                if (btn.dataset.section === sectionName) {
+                    btn.classList.remove('font-medium', 'text-white/80');
+                    btn.classList.add('font-bold', 'text-white', 'border-b-2', 'border-white');
+                } else {
+                    btn.classList.remove('font-bold', 'border-b-2', 'border-white');
+                    btn.classList.add('font-medium', 'text-white/80');
+                }
+            });
+        }
+
+        // 메뉴 버튼 클릭 이벤트
+        setTimeout(() => {
+            const menuButtons = document.querySelectorAll('.menu-btn');
+            console.log('Setting up menu buttons:', menuButtons.length);
+            menuButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const section = e.currentTarget.dataset.section;
+                    console.log('Button clicked:', section);
+                    switchSection(section);
+                });
+            });
+            
+            const sliderDots = document.querySelectorAll('.slider-dot');
+            sliderDots.forEach(dot => {
+                dot.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    goToSlide(index);
+                });
+            });
+        }, 100);
+    </script>
+</body>
+</html>
+
